@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Multi-step Register Form">
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+
+    <title>Multi-step Register Form | devChallenges.io</title>
+
+      <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      @font-face {
+        font-family: "inter" , sans-serif;
+        src: url("resources/static/Inter_18pt-Black.ttf");
+      }
+      body {
+        height: 100vh;
+        min-height: fit-content;
+        font-family: "inter" , sans-serif;
+        color: #E5E7EB;
+        background: url("resources/blur-radial.png"), #121826;
+        background-repeat: no-repeat;
+        background-position: -80px 60px;
+        padding: 50px 10px;
+      }
+      main{
+        min-height: fit-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      form{
+        margin-top: 120px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: linear-gradient(
+          130deg,
+          rgba(229, 231, 235, 0.5) 0.05%,
+          rgba(229, 231, 235, 0) 25.05%
+        );
+        border-radius: 15px;
+      }
+      /*Step1 styling*/
+      .step{
+        margin-top: 2px;
+        width: 99.2%;
+        border-radius: 15px;
+        padding: 0 30px;
+        background-color: #212936;
+        min-height: 450px;
+        max-height: 450px;
+        display: flex;
+        flex-direction: column;
+      }
+      .step h1{
+        font-size: 20px;
+        margin: 40px 0;
+      }
+      .details{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .details input{
+        padding: 20px;
+        border-radius: 10px;
+        background-color: #212936;
+        color: #E5E7EB;
+        border: 1px solid #4D5562;
+      }
+      .details input:focus{
+        outline: #A1A1A9 2px solid;
+      }
+      .details input::placeholder{
+        color: #E5E7EB;
+      }
+    
+      .email_container{
+        margin: 40px 0;
+      }
+
+      .step button{
+        /* Button Gradient */
+        font-family: "inter" , sans-serif;
+        background: linear-gradient(180deg, #845eee 0%, #652cd1 100%);
+        color: #E5E7EB;
+        border: transparent;
+        padding: 18px 40px;
+        font-size: 16px;
+        width: 180px;
+        border-radius: 50px;
+        font-weight: 600;
+        align-self: center;
+        cursor: pointer;
+        transition: 0.3s ease-in-out;
+
+        margin-top: auto;
+        margin-bottom: 40px;
+      }
+      .step button:hover{
+        background: #652cd1;
+        transform: scale(1.05);
+      }
+
+      /*Step2 styling*/
+      .interested_container{
+        margin-bottom: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .interested_container .selected{
+        background-color: #652cd1;
+      }
+      .interested_container input{
+        text-align: left;
+        cursor: pointer;
+        background-color: #394150;
+        border-color: #A1A1A9;
+        transition: background-color ease-in 0.1s;
+      }
+      .interested_container input:focus{
+        outline: none;
+      }
+
+      /*Step3 styling*/
+      .Summary_details , .Summary_topics{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .Summary_details div{
+        display: flex;
+        gap: 5px;
+      }
+      .Summary_topics{
+        margin: 40px 0 50px 0;
+      }
+      .Summary_topics ul{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        list-style-position: inside;
+      }
+      #num{
+        font-size: 14px;
+        margin-right: 20px;
+        color: #A1A1A9;
+      }
+      .details span{
+        color: #A1A1A9;
+      }
+
+      /*circles styling*/
+      .circle{
+        background-color: #4D5562;
+        width: 14px;
+        height: 14px;
+        border-radius: 100%;
+        cursor: pointer;
+        border: transparent;
+      }
+      .circle_container,.step_circle_container{
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .active_circle{
+        background-color: #652cd1;
+        outline: 8px solid #845EEE4D;
+      }
+
+
+      small{
+        color: red;
+      }
+      /*screens from 1024px to 1349px*/
+      @media (min-width: 1024px) and (max-width: 1349px) {
+      body {
+        background-position: 100px 60px;
+        padding: 0px 10px;
+      }
+      form{
+        width: 55%;
+        margin-top: 180px;
+      }
+      .step{
+        width: 99.4%;
+        padding: 0 50px;
+        min-height: 400px;
+        max-height: 400px;
+      }
+      .details input{
+        padding: 15px;
+      }
+      .email_container{
+        margin: 30px 0;
+      }
+      .step button{
+        padding: 16px 0px;
+        width: 160px;
+      }
+      .interested_container{
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      .step_circle_container{
+        margin-bottom: 100px;
+      }
+      .Summary_details , .Summary_topics{
+        gap: 15px;
+      }
+      .Summary_details div{
+        display: flex;
+        gap: 5px;
+      }
+      .Summary_topics{
+        margin: 30px 0;
+      }
+      .Summary_topics ul{
+        gap: 15px;
+      }
+      }
+
+      /* wider than 1350px screens*/
+      @media (min-width: 1350px) {
+      body {
+        background-position: 280px 70px;
+        padding: 0px 10px;
+      }
+      form{
+        width: 40%;
+        margin-top: 180px;
+      }
+      .step{
+        width: 99.4%;
+        padding: 0 50px;
+        min-height: 430px;
+        max-height: 430px;
+      }
+      .details input{
+        padding: 15px;
+      }
+      .email_container{
+        margin: 30px 0;
+      }
+      .step button{
+        padding: 16px 0px;
+        width: 160px;
+      }
+      .interested_container{
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+      .step_circle_container{
+        margin-bottom: 100px;
+      }
+      .Summary_details , .Summary_topics{
+        gap: 15px;
+      }
+      .Summary_details div{
+        display: flex;
+        gap: 5px;
+      }
+      .Summary_topics{
+        margin: 30px 0;
+      }
+      .Summary_topics ul{
+        gap: 15px;
+      }
+      }
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <form action="" id="MultiStepForm">
+        <div class="step" data-value="1">
+          <h1>Register</h1>
+          <div class="details">
+            <label for="username">Name</label>
+            <input type="text" name="username" id="username" placeholder="Enter your name" required>
+            <small id="userError"></small>
+          </div>
+          <div class="details email_container">
+            <label for="user_email">Email</label>
+            <input type="email" name="user_email" id="user_email" placeholder="Example@gmail.com" required>
+            <small id="emailError"></small>
+          </div>
+          <button class="continue" value="1">Continue</button>
+        </div>
+
+        <div class="step" data-value="2">
+          <h1>Which topics you are interested in?</h1>
+          <div class="details interested_container">
+            <input class="answer_btn" type="button" value="Software Development">
+            <input class="answer_btn" type="button" value="User Experience">
+            <input class="answer_btn" type="button" value="Graphic Design">
+          </div>
+          <button class="continue" value="2">Continue</button>
+        </div>
+
+        <div class="step" data-value="3">
+          <h1>Summary</h1>
+          <div class="details">
+            <div class="Summary_details">
+              <div><span>Name: </span><p id="summary_name"> </p></div>
+              <div><span>Email: </span><p id="summary_email"> </p></div>
+            </div>
+            <div class="Summary_topics">
+              <span>Topics:</span>
+              <ul id="summary_ul">
+                
+              </ul>
+            </div>
+          </div>
+          <button class="confirm" value="3">Confirm</button>
+        </div>
+
+      </form>
+        <div  class="step_circle_container">
+          <div id="num"></div>
+          <div class="circle_container">
+            <button class="circle active_circle" value="1"></button>
+            <button class="circle" value="2"></button>
+            <button class="circle" value="3"></button>
+          </div>
+        </div>
+    </main>
+
+  <script src="main.js"></script>
+  </body>
+</html>
