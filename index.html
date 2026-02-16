@@ -24,6 +24,7 @@
         src: url("resources/static/Inter_18pt-Black.ttf");
       }
       body {
+        font-display: swap;
         height: 100vh;
         min-height: fit-content;
         font-family: "inter" , sans-serif;
@@ -301,17 +302,17 @@
             <input type="email" name="user_email" id="user_email" placeholder="Example@gmail.com" required>
             <small id="emailError"></small>
           </div>
-          <button class="continue" value="1">Continue</button>
+          <button class="continue" value="1" name="continue">Continue</button>
         </div>
 
         <div class="step" data-value="2">
           <h1>Which topics you are interested in?</h1>
           <div class="details interested_container">
-            <input class="answer_btn" type="button" value="Software Development">
-            <input class="answer_btn" type="button" value="User Experience">
-            <input class="answer_btn" type="button" value="Graphic Design">
+            <input class="answer_btn" type="button" name="software development" value="Software Development">
+            <input class="answer_btn" type="button" name="user experience" value="User Experience">
+            <input class="answer_btn" type="button" name="graphic design" value="Graphic Design">
           </div>
-          <button class="continue" value="2">Continue</button>
+          <button class="continue" value="2" name="continue">Continue</button>
         </div>
 
         <div class="step" data-value="3">
@@ -328,20 +329,20 @@
               </ul>
             </div>
           </div>
-          <button class="confirm" value="3">Confirm</button>
+          <button class="confirm" value="3" name="confirm">Confirm</button>
         </div>
 
       </form>
         <div  class="step_circle_container">
           <div id="num"></div>
           <div class="circle_container">
-            <button class="circle active_circle" value="1"></button>
-            <button class="circle" value="2"></button>
-            <button class="circle" value="3"></button>
+            <button class="circle active_circle" value="1" name="circle1"></button>
+            <button class="circle" value="2" name="circle2"></button>
+            <button class="circle" value="3" name="circle3"></button>
           </div>
         </div>
     </main>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=1.0" defer></script>
   </body>
 </html>
